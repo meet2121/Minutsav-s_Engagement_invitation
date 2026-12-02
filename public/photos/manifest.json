@@ -1,0 +1,42 @@
+{
+  "traditional-portrait": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "romantic-traditional": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "outdoor-golden-hour": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "close-portrait": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  }
+}

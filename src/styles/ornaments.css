@@ -1,0 +1,96 @@
+/* Decorative ornaments: toran, border strips, corners, dividers.
+   Shapes are SVG; colours come from the palette via currentColor or
+   background-color + mask, so they can be retuned in tokens.css. */
+
+/* Hidden container holding the reusable SVG ornaments */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+svg {
+  display: block;
+}
+
+/* Fine divider line with a lotus bud */
+.divider {
+  width: min(11rem, 60%);
+  height: 1.5rem;
+  color: var(--gold);
+}
+
+/* ── Toran: a row of hanging mango leaves with marigold beads, like the
+   festive garland over a Gujarati doorway ─────────────────────────── */
+.toran {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 40px;
+  pointer-events: none;
+}
+.toran::before,
+.toran::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: top center;
+  mask-position: top center;
+  -webkit-mask-size: 48px 40px;
+  mask-size: 48px 40px;
+}
+/* Leaves and string */
+.toran::before {
+  background: var(--gold);
+  opacity: 0.55;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Cpath d='M0 2.5h48' stroke='black' stroke-width='1.5'/%3E%3Cpath fill-rule='evenodd' d='M24 4c6 8 6 21 0 31-6-10-6-23 0-31zM23.5 9h1v21h-1z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Cpath d='M0 2.5h48' stroke='black' stroke-width='1.5'/%3E%3Cpath fill-rule='evenodd' d='M24 4c6 8 6 21 0 31-6-10-6-23 0-31zM23.5 9h1v21h-1z'/%3E%3C/svg%3E");
+}
+/* Marigold beads between the leaves */
+.toran::after {
+  background: var(--maroon);
+  opacity: 0.75;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Ccircle cx='0' cy='8' r='3.6'/%3E%3Ccircle cx='48' cy='8' r='3.6'/%3E%3Ccircle cx='0' cy='15' r='1.6'/%3E%3Ccircle cx='48' cy='15' r='1.6'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Ccircle cx='0' cy='8' r='3.6'/%3E%3Ccircle cx='48' cy='8' r='3.6'/%3E%3Ccircle cx='0' cy='15' r='1.6'/%3E%3Ccircle cx='48' cy='15' r='1.6'/%3E%3C/svg%3E");
+}
+
+/* ── Border strip between sections: small diamonds and dots ───────── */
+.border-strip {
+  height: 14px;
+  background: var(--gold);
+  opacity: 0.5;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M14 3l4 4-4 4-4-4z'/%3E%3Ccircle cx='3' cy='7' r='1.2'/%3E%3Ccircle cx='25' cy='7' r='1.2'/%3E%3Cpath d='M0 .5h28M0 13.5h28' stroke='black' stroke-width='.6'/%3E%3C/svg%3E")
+    repeat-x center / 28px 14px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M14 3l4 4-4 4-4-4z'/%3E%3Ccircle cx='3' cy='7' r='1.2'/%3E%3Ccircle cx='25' cy='7' r='1.2'/%3E%3Cpath d='M0 .5h28M0 13.5h28' stroke='black' stroke-width='.6'/%3E%3C/svg%3E")
+    repeat-x center / 28px 14px;
+}
+
+/* ── Corner flourishes for the invitation card ─────────────────────── */
+.corner {
+  position: absolute;
+  width: clamp(44px, 12vw, 64px);
+  height: clamp(44px, 12vw, 64px);
+  color: var(--gold);
+  pointer-events: none;
+}
+.corner--tl {
+  top: 16px;
+  left: 16px;
+}
+.corner--tr {
+  top: 16px;
+  right: 16px;
+  transform: scaleX(-1);
+}
+.corner--bl {
+  bottom: 16px;
+  left: 16px;
+  transform: scaleY(-1);
+}
+.corner--br {
+  bottom: 16px;
+  right: 16px;
+  transform: scale(-1, -1);
+}

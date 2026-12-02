@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="gu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FBF6EC" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <title>{{ meta.title }}</title>
+    <meta name="description" content="{{ meta.description }}" />
+
+    <!-- Link preview (WhatsApp / social): title, names and date only -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="gu_IN" />
+    <meta property="og:title" content="{{ meta.title }}" />
+    <meta property="og:description" content="{{ meta.description }}" />
+
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <!-- Mark JavaScript as available before the page is drawn -->
+    <script>document.documentElement.classList.add('js')</script>
+  </head>
+
+  <body>
+    <!-- Ornament library: drawn once, reused below with <use>.
+         All ornaments take their colour from the surrounding text colour. -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <!-- Lotus emblem -->
+      <symbol id="orn-lotus" viewBox="0 0 64 48">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M32 4C38 14 38 26 32 36 26 26 26 14 32 4Z" />
+          <path d="M32 36C24 30 18 22 17 12 24 16 30 24 32 36Z" />
+          <path d="M32 36C40 30 46 22 47 12 40 16 34 24 32 36Z" />
+          <path d="M32 38C22 37 10 32 4 22 14 22 24 28 32 38Z" />
+          <path d="M32 38C42 37 54 32 60 22 50 22 40 28 32 38Z" />
+          <path d="M16 43H48" />
+        </g>
+        <circle cx="32" cy="43" r="1.8" fill="currentColor" />
+      </symbol>
+
+      <!-- Corner flourish (drawn for the top-left corner, mirrored in CSS) -->
+      <symbol id="orn-corner" viewBox="0 0 72 72">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <path d="M6 66V20C6 12 12 6 20 6H66" />
+          <path d="M14 14C26 14 32 22 28 30 25 36 17 34 18 27 19 22 25 23 24 27" />
+          <path d="M30 6C34 1 40 1 44 6 40 11 34 11 30 6Z" />
+          <path d="M6 30C1 34 1 40 6 44 11 40 11 34 6 30Z" />
+        </g>
+        <g fill="currentColor">
+          <circle cx="14" cy="14" r="2" />
+          <circle cx="54" cy="6" r="1.5" />
+          <circle cx="6" cy="54" r="1.5" />
+        </g>
+      </symbol>
+
+      <!-- Divider: fine lines with a small lotus bud in the middle -->
+      <symbol id="orn-divider" viewBox="0 0 200 24">
+        <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M8 12H82M118 12H192" />
+          <path d="M100 3C104 8 104 15 100 20 96 15 96 8 100 3Z" />
+          <path d="M100 20C95 19 91 15 90 10 95 12 98 15 100 20Z" />
+          <path d="M100 20C105 19 109 15 110 10 105 12 102 15 100 20Z" />
+        </g>
+        <g fill="currentColor">
+          <circle cx="4" cy="12" r="1.5" />
+          <circle cx="196" cy="12" r="1.5" />
+          <circle cx="87" cy="12" r="1.6" />
+          <circle cx="113" cy="12" r="1.6" />
+        </g>
+      </symbol>
+
+      <!-- Two interlinked rings, for the Ring Ceremony -->
+      <symbol id="orn-rings" viewBox="0 0 56 36">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="21" cy="22" r="11" />
+          <circle cx="35" cy="22" r="11" />
+        </g>
+        <path d="M35 4l3.5 3.5L35 11l-3.5-3.5Z" fill="currentColor" />
+      </symbol>
+
+      <!-- Close cross for the photo viewer -->
+      <symbol id="orn-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+
+      <!-- Chevron for the page arrows (points left; mirrored for "next") -->
+      <symbol id="orn-chevron" viewBox="0 0 24 24">
+        <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+
+      <!-- Map pin, marks the address as a map link -->
+      <symbol id="orn-pin" viewBox="0 0 24 24">
+        <path d="M12 21.5s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5-6.5 11.2-6.5 11.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+        <circle cx="12" cy="10.2" r="2.3" fill="currentColor" />
+      </symbol>
+
+      <!-- Lord Ganesha: original line illustration drawn for this invitation -->
+      <symbol id="orn-ganesha" viewBox="6 0 108 106">
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- mukut (crown) -->
+          <path d="M41 34C42 22 50 14 60 10 70 14 78 22 79 34" />
+          <path d="M41 34Q60 28 79 34" />
+          <path d="M38 41Q60 33 82 41" />
+          <path d="M56 10Q60 4 64 10" />
+          <path d="M60 17L63.5 22 60 27 56.5 22Z" />
+          <!-- face -->
+          <path d="M40 41C38 50 40 60 50 66" />
+          <path d="M80 41C82 50 80 60 70 66" />
+          <!-- ears -->
+          <path d="M40 43C30 36 18 36 12 44 8 50 12 54 10 60 8 66 14 70 14 76 16 84 26 84 32 80 36 77 40 72 44 64" />
+          <path d="M33 49C24 51 22 60 28 68" />
+          <path d="M80 43C90 36 102 36 108 44 112 50 108 54 110 60 112 66 106 70 106 76 104 84 94 84 88 80 84 77 80 72 76 64" />
+          <path d="M87 49C96 51 98 60 92 68" />
+          <!-- eyes -->
+          <path d="M47 52Q51.5 48.5 56 52Q51.5 54.5 47 52Z" />
+          <path d="M64 52Q68.5 48.5 73 52Q68.5 54.5 64 52Z" />
+          <!-- tilak -->
+          <path d="M57 41Q60 47.5 63 41" />
+          <!-- trunk, curving to his left -->
+          <path d="M52 58C50 72 52 86 60 96 66 103 77 102 80 94 82 87 76 83 72 87" />
+          <path d="M68 58C68 68 69 76 72 82 73 85 73 86 72 87" />
+          <path d="M52.5 74Q60.5 77 69.5 73.5" />
+          <path d="M55 83Q62 85.5 71.5 81" />
+          <!-- tusk -->
+          <path d="M72 67C77 70 79 74 77 79" />
+        </g>
+        <circle cx="60" cy="3.5" r="2.2" fill="currentColor" />
+        <circle cx="60" cy="48.5" r="1.4" fill="currentColor" />
+      </symbol>
+    </svg>
+
+    <!-- 1. Opening: closed envelope.
+         Without JavaScript this is a normal first section and both links
+         simply jump to the invitation. With JavaScript (src/sections/opening.js)
+         it becomes a full-screen intro with the opening animation. -->
+    <section id="opening" class="opening" aria-label="{{ ui.openInvitation }}">
+      <div class="toran" aria-hidden="true"></div>
+
+      <div class="opening__inner">
+        <svg class="opening__ganesha" aria-hidden="true"><use href="#orn-ganesha" /></svg>
+
+        <div class="envelope" data-envelope>
+          <div class="envelope__back"></div>
+
+          <!-- The card inside the envelope -->
+          <div class="envelope__letter" aria-hidden="true">
+            <svg class="envelope__lotus"><use href="#orn-lotus" /></svg>
+            <p class="envelope__heading">{{ gujarati.heading }}</p>
+            <svg class="divider"><use href="#orn-divider" /></svg>
+            <p class="envelope__event" lang="en">{{ eventName }}</p>
+          </div>
+
+          <!-- Front pocket -->
+          <svg class="envelope__front" viewBox="0 0 300 204" preserveAspectRatio="none" aria-hidden="true">
+            <path class="envelope__front-fill" d="M0 0L150 112 300 0V204H0Z" />
+            <path class="envelope__gold-line" d="M0 0L150 112 300 0" />
+            <path class="envelope__gold-line envelope__gold-line--soft" d="M10 14V194H290V14" />
+          </svg>
+
+          <!-- Top flap (rotates open) -->
+          <svg class="envelope__flap" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+            <path class="envelope__flap-fill" d="M0 0H300L150 118Z" />
+            <path class="envelope__gold-line envelope__gold-line--soft" d="M16 6H284L150 106Z" />
+          </svg>
+
+          <!-- Seal: tapping it opens the envelope -->
+          <div class="envelope__seal" data-seal aria-hidden="true">
+            <svg><use href="#orn-lotus" /></svg>
+          </div>
+        </div>
+
+        <div class="opening__controls">
+          <a class="button" href="#invitation" data-open>{{ ui.openInvitation }}</a>
+          <p class="opening__hint">{{ ui.openHint }}</p>
+          <a class="skip-link" href="#invitation" data-skip>{{ ui.skipIntro }}</a>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- 2. Main invitation: three kankotri pages (the "album").
+           With JavaScript the pages slide sideways (swipe, drag, arrows,
+           dots, keyboard). Without JavaScript they simply stack vertically. -->
+      <section id="invitation" class="section section--invitation">
+        <div class="toran" aria-hidden="true"></div>
+
+        <div class="album" data-album role="region" aria-label="{{ ui.sections.invitation }}">
+          <div class="album__track" data-album-track>
+            <!-- Page 1: invitation cover -->
+            <article class="kankotri album__page" data-page role="group" aria-label="{{ ui.album.pages.0 }}">
+              <svg class="corner corner--tl" aria-hidden="true"><use href="#orn-corner" /></svg>
+              <svg class="corner corner--tr" aria-hidden="true"><use href="#orn-corner" /></svg>
+              <svg class="corner corner--bl" aria-hidden="true"><use href="#orn-corner" /></svg>
+              <svg class="corner corner--br" aria-hidden="true"><use href="#orn-corner" /></svg>
+
+              <svg class="kankotri__ganesha" aria-hidden="true"><use href="#orn-ganesha" /></svg>
+              <h1 class="kankotri__heading" tabindex="-1">{{ gujarati.heading }}</h1>
+              <svg class="divider" aria-hidden="true"><use href="#orn-divider" /></svg>
+
+              <div class="cover-names">
+                <p class="cover-names__name">{{ gujarati.groom }}</p>
+                <svg class="rings" aria-hidden="true"><use href="#orn-rings" /></svg>
+                <p class="cover-names__name">{{ gujarati.bride }}</p>
+              </div>
+
+              <p class="event-title" lang="en">{{ eventName }}</p>
+              <p class="cover-date" lang="en">{{ english.date }}</p>
+            </article>
+
+            <!-- Page 2: families -->
+            <article class="kankotri album__page" data-page role="group" aria-label="{{ ui.album.pages.1 }}">
+              <svg class="corner corner--tl" aria-hidden="true"><use href="#orn-corner" /></svg>
+              <svg class="corner corner--tr" aria-hidden="true"><use href="#orn-corner" /></svg>
+              <svg class="corner corner--bl" aria-hidden="true"><use href="#orn-corner" /></svg>
+              <svg class="corner corner--br" aria-hidden="true"><use href="#orn-corner" /></svg>
+
+              <svg class="kankotri__lotus" aria-hidden="true"><use href="#orn-lotus" /></svg>
+
+              <div class="couple-names">
+                <div class="person">
+                  <p class="person__name">{{ gujarati.groom }}</p>
+                  <p class="person__parents">
+                    <span>{{ gujarati.groomParents.0 }}</span>
+                    <span>{{ gujarati.groomParents.1 }}</span>
+                  </p>
+                </div>
+
+                <svg class="rings" aria-hidden="true"><use href="#orn-rings" /></svg>
+
+                <div class="person">
+                  <p class="person__name">{{ gujarati.bride }}</p>
+                  <p class="person__parents">
+                    <span>{{ gujarati.brideParents.0 }}</span>
+                    <span>{{ gujarati.brideParents.1 }}</span>
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Page 3: ceremony details -->
+            <article class="kankotri album__page" data-page role="group" aria-label="{{ ui.album.pages.2 }}">
+              <svg class="corner corner--tl" aria-hidden="true"><use href="#orn-corner" /></svg>
+              <svg class="corner corner--tr" aria-hidden="true"><use href="#orn-corner" /></svg>
+              <svg class="corner corner--bl" aria-hidden="true"><use href="#orn-corner" /></svg>
+              <svg class="corner corner--br" aria-hidden="true"><use href="#orn-corner" /></svg>
+
+              <svg class="kankotri__lotus" aria-hidden="true"><use href="#orn-lotus" /></svg>
+              <p class="event-title" lang="en">{{ eventName }}</p>
+              <svg class="divider" aria-hidden="true"><use href="#orn-divider" /></svg>
+
+              <dl class="details">
+                <div class="details__row">
+                  <dt>{{ ui.labels.date }}</dt>
+                  <dd lang="en">{{ english.date }}</dd>
+                </div>
+                <div class="details__row">
+                  <dt>{{ ui.labels.time }}</dt>
+                  <dd lang="en">{{ english.time }}</dd>
+                </div>
+                <div class="details__row">
+                  <dt>{{ ui.labels.venue }}</dt>
+                  <dd>
+                    <!-- Tapping the address opens Google Maps (exact family-provided link) -->
+                    <a class="address-link" href="{{ mapsUrl }}" target="_blank" rel="noopener" aria-describedby="address-hint">
+                      <svg class="address-link__pin" aria-hidden="true"><use href="#orn-pin" /></svg>
+                      <span lang="en">{{ english.venue }}</span>
+                    </a>
+                    <p class="address-hint" id="address-hint">{{ ui.addressHint }}</p>
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+
+          <!-- Controls: shown only once the slider script is running -->
+          <div class="album__controls" data-album-controls>
+            <button type="button" class="album__arrow" data-prev aria-label="{{ ui.album.previous }}">
+              <svg aria-hidden="true"><use href="#orn-chevron" /></svg>
+            </button>
+            <div class="album__dots">
+              <button type="button" class="album__dot" data-dot aria-label="{{ ui.album.pages.0 }}"></button>
+              <button type="button" class="album__dot" data-dot aria-label="{{ ui.album.pages.1 }}"></button>
+              <button type="button" class="album__dot" data-dot aria-label="{{ ui.album.pages.2 }}"></button>
+            </div>
+            <button type="button" class="album__arrow album__arrow--next" data-next aria-label="{{ ui.album.next }}">
+              <svg aria-hidden="true"><use href="#orn-chevron" /></svg>
+            </button>
+          </div>
+          <p class="album__status" data-album-status aria-live="polite" lang="en">1 / 3</p>
+          <p class="album__hint">{{ ui.album.hint }}</p>
+        </div>
+      </section>
+
+      <div class="border-strip" aria-hidden="true"></div>
+
+      <!-- 3. Couple photographs (from src/config/photos.js) -->
+      <section id="couple" class="section section--tinted">
+        <header class="section-head">
+          <svg class="section-head__lotus" aria-hidden="true"><use href="#orn-lotus" /></svg>
+          <h2 class="section-title section-title--phrase">{{ ui.sections.couple }}</h2>
+          <svg class="divider" aria-hidden="true"><use href="#orn-divider" /></svg>
+        </header>
+
+        <div class="couple-photos" data-photo-group>
+        <!-- photos:couple -->
+        </div>
+      </section>
+
+      <!-- 4. Countdown to the ceremony (src/sections/countdown.js).
+           Shown only with JavaScript, and hidden once the ceremony begins. -->
+      <div class="border-strip countdown-only" aria-hidden="true"></div>
+      <section id="countdown" class="section countdown-only" data-countdown data-starts-at="{{ startsAt }}">
+        <header class="section-head">
+          <svg class="section-head__lotus" aria-hidden="true"><use href="#orn-lotus" /></svg>
+          <h2 class="section-title">{{ ui.sections.countdown }}</h2>
+          <svg class="divider" aria-hidden="true"><use href="#orn-divider" /></svg>
+        </header>
+
+        <dl class="countdown" lang="en" role="timer">
+          <div class="countdown__unit"><dt lang="gu">{{ ui.countdown.days }}</dt><dd data-unit="days">--</dd></div>
+          <div class="countdown__unit"><dt lang="gu">{{ ui.countdown.hours }}</dt><dd data-unit="hours">--</dd></div>
+          <div class="countdown__unit"><dt lang="gu">{{ ui.countdown.minutes }}</dt><dd data-unit="minutes">--</dd></div>
+          <div class="countdown__unit"><dt lang="gu">{{ ui.countdown.seconds }}</dt><dd data-unit="seconds">--</dd></div>
+        </dl>
+      </section>
+
+      <div class="border-strip" aria-hidden="true"></div>
+
+      <!-- 5. Venue and directions -->
+      <section id="venue" class="section section--tinted">
+        <header class="section-head">
+          <svg class="section-head__lotus" aria-hidden="true"><use href="#orn-lotus" /></svg>
+          <h2 class="section-title">{{ ui.sections.venue }}</h2>
+          <svg class="divider" aria-hidden="true"><use href="#orn-divider" /></svg>
+        </header>
+
+        <div class="venue-card">
+          <p class="venue-card__name" lang="en">{{ english.venue }}</p>
+          <a class="button" href="{{ mapsUrl }}" target="_blank" rel="noopener">{{ ui.directions }}</a>
+        </div>
+      </section>
+
+      <div class="border-strip" aria-hidden="true"></div>
+
+      <!-- 6. Photo gallery (from src/config/photos.js) -->
+      <section id="gallery" class="section">
+        <header class="section-head">
+          <svg class="section-head__lotus" aria-hidden="true"><use href="#orn-lotus" /></svg>
+          <h2 class="section-title">{{ ui.sections.gallery }}</h2>
+          <svg class="divider" aria-hidden="true"><use href="#orn-divider" /></svg>
+        </header>
+
+        <ul class="gallery-grid" data-gallery data-photo-group>
+        <!-- photos:gallery -->
+        </ul>
+        <p class="gallery-hint">{{ ui.gallery.hint }}</p>
+      </section>
+    </main>
+
+    <footer class="site-footer" aria-hidden="true">
+      <svg class="site-footer__lotus"><use href="#orn-lotus" /></svg>
+    </footer>
+
+    <!-- Full-screen photo viewer (src/sections/gallery.js) -->
+    <dialog class="lightbox" data-lightbox aria-label="{{ ui.sections.gallery }}">
+      <div class="lightbox__stage" data-lightbox-stage>
+        <img class="lightbox__img" data-lightbox-img alt="" />
+      </div>
+      <button type="button" class="lightbox__close" data-lightbox-close>
+        <svg aria-hidden="true"><use href="#orn-close" /></svg>
+        <span>{{ ui.gallery.close }}</span>
+      </button>
+      <div class="lightbox__bar">
+        <button type="button" class="album__arrow" data-lightbox-prev aria-label="{{ ui.gallery.previous }}">
+          <svg aria-hidden="true"><use href="#orn-chevron" /></svg>
+        </button>
+        <p class="lightbox__count" data-lightbox-count lang="en" aria-live="polite"></p>
+        <button type="button" class="album__arrow album__arrow--next" data-lightbox-next aria-label="{{ ui.gallery.next }}">
+          <svg aria-hidden="true"><use href="#orn-chevron" /></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

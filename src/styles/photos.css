@@ -1,0 +1,227 @@
+/* Photographs: couple arches, gallery grid and the full-screen viewer.
+   Photos are never cropped in the files. The arches and tiles use the
+   same 3:4 shape as the photos, so only the rounded arch top is masked. */
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 3. Couple: two arched (mehrab) frames ─────────────────────────── */
+.couple-photos {
+  width: 100%;
+  max-width: 36rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(0.75rem, 3.5vw, 1.75rem);
+}
+
+.arch-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  padding: 6px;
+  background: var(--ivory);
+  border: 1px solid var(--gold);
+  border-radius: 999px 999px 6px 6px;
+  box-shadow: 0 18px 40px -22px rgb(74 20 32 / 0.4);
+  cursor: zoom-in;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+/* The second arch sits a little lower, like a pair of jharokha windows */
+.arch-frame:nth-child(2) {
+  margin-top: clamp(1.25rem, 7vw, 2.75rem);
+}
+.arch-frame picture,
+.arch-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.arch-frame img {
+  object-fit: cover;
+  border-radius: 999px 999px 3px 3px;
+  background: var(--cream-deep);
+}
+
+/* ── 6. Gallery grid ───────────────────────────────────────────────── */
+.gallery-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 60rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.6rem, 2.5vw, 1.25rem);
+}
+
+/* Each photo mounted like a print on ivory card */
+.photo-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  padding: 5px;
+  background: var(--ivory);
+  border: 1px solid var(--gold-soft);
+  border-radius: 3px;
+  box-shadow: 0 12px 28px -18px rgb(74 20 32 / 0.45);
+  cursor: zoom-in;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.photo-tile::after {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border: 1px solid rgb(251 246 236 / 0.65);
+  pointer-events: none;
+}
+.photo-tile picture,
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.photo-tile img {
+  object-fit: cover;
+  background: var(--cream-deep);
+}
+
+.arch-frame:hover,
+.photo-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 40px -20px rgb(74 20 32 / 0.5);
+}
+
+.gallery-hint {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+@media (min-width: 48rem) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ── Full-screen photo viewer ──────────────────────────────────────── */
+html.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: rgb(30 10 15); /* solid: the page must not show through */
+  color: var(--ivory);
+}
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+.lightbox::backdrop {
+  background: rgb(30 10 15 / 0.6);
+}
+
+.lightbox__stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 0.9rem 0.5rem;
+  /* one-finger moves are handled by the script (swipe); pinch-zoom stays */
+  touch-action: pinch-zoom;
+}
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  padding: 6px;
+  background: var(--ivory);
+  border-radius: 2px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.lightbox__img.is-loading {
+  opacity: 0;
+}
+.lightbox__img.is-dragging {
+  transition: none;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: 0.75rem;
+  z-index: 2;
+  min-height: 48px;
+  padding: 0 1.1rem 0 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgb(214 192 143 / 0.6);
+  border-radius: 999px;
+  background: rgb(251 246 236 / 0.1);
+  color: var(--ivory);
+  font-family: var(--font-gu);
+  font-size: var(--step-0);
+  cursor: pointer;
+}
+.lightbox__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1rem max(1rem, env(safe-area-inset-bottom));
+}
+.lightbox .album__arrow {
+  background: rgb(251 246 236 / 0.1);
+  color: var(--ivory);
+  border-color: rgb(214 192 143 / 0.6);
+  box-shadow: none;
+}
+.lightbox__count {
+  margin: 0;
+  min-width: 3.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  color: var(--gold-soft);
+}

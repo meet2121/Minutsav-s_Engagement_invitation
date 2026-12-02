@@ -1,0 +1,19 @@
+/* Entry stylesheet: loaded directly by index.html, so the page is styled
+   even if JavaScript fails. */
+
+/* Fonts are bundled with the site (no Google Fonts request).
+   Each file only downloads the character sets actually used on the page. */
+@import '@fontsource/rasa/400.css';
+@import '@fontsource/rasa/600.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+
+@import './tokens.css';
+@import './base.css';
+@import './ornaments.css';
+@import './layout.css';
+@import './sections.css';
+@import './opening.css';
+@import './album.css';
+@import './photos.css';

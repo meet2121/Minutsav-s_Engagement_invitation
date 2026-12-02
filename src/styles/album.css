@@ -1,0 +1,176 @@
+/* ── Invitation album: sliding kankotri pages ─────────────────────────
+   Without JavaScript: the three pages are stacked vertically.
+   With JavaScript (html.js): the pages sit side by side and slide, using
+   the browser's own smooth "scroll snapping" for touch swipes. The
+   controls appear once src/sections/album.js is running (.album--ready). */
+
+.album {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Stacked pages (no JavaScript) */
+.album__track {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.album__controls,
+.album__status,
+.album__hint {
+  display: none;
+}
+
+/* ── Sliding pages (JavaScript available) ──────────────────────────── */
+.js .section--invitation {
+  padding-inline: 0;
+}
+
+.js .album {
+  /* Page width leaves a sliver of the neighbouring pages visible, which
+     tells guests there is more to see */
+  --page-w: min(40rem, calc(100vw - 4rem));
+}
+
+.js .album__track {
+  position: relative; /* page positions are measured from here */
+  flex-direction: row;
+  align-items: stretch; /* all pages the same height */
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* Side padding lets the first and last page sit in the centre;
+     bottom padding keeps the card shadows visible */
+  padding: 0.5rem calc((100% - var(--page-w)) / 2) 2.5rem;
+}
+.js .album__track::-webkit-scrollbar {
+  display: none;
+}
+
+.js .album__page {
+  flex: 0 0 var(--page-w);
+  max-width: none;
+  justify-content: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always; /* one page per swipe */
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+/* Neighbouring pages are softly dimmed */
+.album--ready .album__page:not(.is-active) {
+  opacity: 0.5;
+  transform: scale(0.96);
+}
+
+/* Mouse dragging on desktop */
+.album--ready .album__track {
+  cursor: grab;
+}
+.album--ready .album__track.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Snapping is paused while the mouse drags, until the page settles */
+.album--ready .album__track.no-snap {
+  scroll-snap-type: none;
+}
+
+/* ── Controls: arrows, page dots, page number, hint ────────────────── */
+.album--ready .album__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.album--ready .album__status,
+.album--ready .album__hint {
+  display: block;
+}
+
+.album__arrow {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--ivory);
+  color: var(--maroon);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px -6px rgb(74 20 32 / 0.35);
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+.album__arrow svg {
+  width: 22px;
+  height: 22px;
+}
+.album__arrow--next svg {
+  transform: scaleX(-1);
+}
+.album__arrow:hover {
+  background: var(--cream);
+}
+.album__arrow[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.album__dots {
+  display: flex;
+  gap: 0.15rem;
+}
+.album__dot {
+  width: 32px;
+  height: 44px; /* easy to tap, though the dot itself is small */
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.album__dot::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+.album__dot[aria-current='true']::before {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  transform: scale(1.3);
+}
+
+.album__status {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+
+.album__hint {
+  margin: 0;
+  max-width: 21rem;
+  padding: 0 1.25rem;
+  font-size: var(--step--1);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}

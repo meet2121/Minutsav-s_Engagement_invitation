@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Private, full-size photographs: never commit or upload these.
+# Only the optimised web copies in public/photos/ go into the site.
+photos-source/
+couple_photos/
+/IMG-*.jpeg
+/IMG-*.jpg
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Upload package made from dist/ (rebuild instead of committing)
+deploy/
